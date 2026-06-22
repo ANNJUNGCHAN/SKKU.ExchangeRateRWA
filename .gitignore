@@ -1,0 +1,33 @@
+# ── 환경 ──────────────────────────────────────────────────────────────────────
+# (주의: gitignore는 줄 끝 주석을 지원하지 않는다 — 패턴은 반드시 단독 줄로)
+
+# venv (requirements.txt로 재구성)
+env/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# API 키 — 절대 커밋 금지 (.env.example 참조)
+.env
+
+# Claude Code — 에이전트·스킬은 추적, 머신-로컬 설정만 무시
+.claude/settings.local.json
+.claude/settings.json
+
+# OMC 세션 상태 — 휘발성, 추적 안 함 (.omc/ 및 하위 ppt/.omc/ 모두)
+.omc/
+
+# ── 데이터 ────────────────────────────────────────────────────────────────────
+# data/raw/ (FISIS·ECOS 수집 스냅샷)는 *추적한다* — 원천이 과거치를 정정할 수 있어
+# collect.py 재수집만으로는 스냅샷 복원이 보장되지 않기 때문. 600KB.
+# data/panel.csv는 build_panel.py 파생물이지만 *추적한다* — ppt/assets 그림 생성기가
+# 직접 읽으므로, final.pptx 재현 시 빌드 단계 없이 바로 그림을 다시 만들 수 있게 보존.
+
+# ── 재빌드 부산물 (스크립트가 생성·재생성) ───────────────────────────────────
+# outputs/: spec_search·fx_decomp·analysis가 생성하는 그림·순위표 (note/ 노트북 산출물)
+outputs/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+Thumbs.db
+.DS_Store
